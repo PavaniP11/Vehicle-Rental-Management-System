@@ -1,4 +1,5 @@
-# Rove Vehicle Rental Management System
+# Vehicle-Rental-Management-System
+
 
 A full-stack vehicle rental starter built with React + Vite, Flask REST APIs, JWT authentication, and MySQL. The repo is split by application layer so a five-person team can work in parallel.
 
