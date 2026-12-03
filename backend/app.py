@@ -9,7 +9,8 @@ from routes.payments import bp as payments_bp
 
 def create_app():
     app=Flask(__name__);app.config.from_object(Config)
-    CORS(app,resources={r"/api/*":{"origins":app.config["FRONTEND_ORIGIN"]}},supports_credentials=False)
+    dev_origins=[app.config["FRONTEND_ORIGIN"],"http://localhost:5173","http://localhost:5174","http://127.0.0.1:5173","http://127.0.0.1:5174"]
+    CORS(app,resources={r"/api/*":{"origins":dev_origins}},supports_credentials=False)
     for bp in (auth_bp,vehicles_bp,bookings_bp,admin_bp,payments_bp):app.register_blueprint(bp)
     @app.get("/api/health")
     def health():return jsonify(status="ok")
